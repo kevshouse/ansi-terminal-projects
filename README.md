@@ -36,13 +36,13 @@ Crucially, as it prints each character, it checks if it's a printable character 
 
 ```mermaid
 graph TD
-    A[Start main()] --> B[Setup: Signal Handler, Hide Cursor, Clear Screen];
+    A["Start main()"] --> B[Setup: Signal Handler, Hide Cursor, Clear Screen];
     B --> C{Loop through `text_block`};
     C -- For each character --> D{Is it a newline?};
     D -- Yes --> E[Advance to next line on screen];
     D -- No --> F[Print character];
-    F --> G{Is it a printable char (not space)?};
-    G -- Yes --> H[Store character and its (row, col) position];
+    F --> G{"Is it a printable char (not space)?"};
+    G -- Yes --> H["Store character and its (row, col) position"];
     H --> C;
     E --> C;
     G -- No --> C;
@@ -61,7 +61,7 @@ Once the text is on the screen and all character positions are stored, the progr
 
 ```mermaid
 graph TD
-    J[Start Animation Loop] --> K{Infinite `while(1)` loop};
+    J[Start Animation Loop] --> K{"Infinite `while(1)` loop"};
     K --> L[Pick random character position from array];
     L --> M[Pick random color];
     M --> N["Move cursor to character's (row, col)"];
